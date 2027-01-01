@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lambi Sadak</title>
+<meta name="claude:search" content="Lambi Sadak is a relaxing 3D driving game on an endless procedurally generated Indian-style highway. Drive one small red hatchback past hills, lakes, trees and mustard fields, switch time of day, camera and auto-drive. An endless road, chill driving simulator for desktop and phone.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D driving view"></canvas>
+
+<section id="start">
+  <div class="stone big">
+    <p class="cap name">LAMBI SADAK</p>
+    <p class="num">&infin;</p>
+    <p class="unit">km</p>
+  </div>
+  <div class="side">
+    <h1 class="name">LAMBI SADAK</h1>
+    <p>Ek gaadi, ek sadak, koi manzil nahi.</p>
+    <div id="load"><div class="track"><i id="bar"></i></div><span id="loadText">Load ho raha hai</span></div>
+    <button id="go" hidden>Gaadi chalao</button>
+    <p class="keys"><b>W A S D</b> ya arrow: chalana &nbsp; <b>Space</b> handbrake &nbsp; <b>H</b> horn &nbsp; <b>C</b> camera &nbsp; <b>T</b> time &nbsp; <b>F</b> auto drive &nbsp; <b>U</b> screen saaf</p>
+  </div>
+</section>
+
+<nav id="top" aria-label="Game settings">
+  <button id="bAuto" aria-pressed="false"><small>Drive</small><span>Auto off</span></button>
+  <button id="bPause"><small>Game</small><span>Roko</span></button>
+  <button id="bCam"><small>Camera</small><span>Peeche</span></button>
+  <button id="bTime"><small>Samay</small><span>Shaam</span></button>
+  <button id="bQuality"><small>Quality</small><span>High</span></button>
+  <button id="bSound"><small>Awaaz</small><span>Sound on</span></button>
+  <button id="bReset"><small>Phas gaye?</small><span>Sadak par lao</span></button>
+  <button id="bFull"><small>Screen</small><span>Full</span></button>
+</nav>
+
+<div id="hud" class="stone"><p class="cap">km/h</p><p class="num" id="spd">0</p><p class="unit"><span id="km">0.0</span> km</p></div>
+<div id="toast" role="status"></div>
+
+<div id="pedals">
+  <div><button data-pedal="l" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button data-pedal="r" aria-label="Right"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+  <div><button data-pedal="horn" class="sm">Horn</button><button data-pedal="b">Brake</button><button data-pedal="g" class="gas">Race</button></div>
+</div>
+
+<div id="pause" hidden><h2>Game ruka hua hai</h2><button id="bResume">Wapas chalao</button></div>
+
+<!-- Files isi order me load honi chahiye -->
+<script src="config.js"></script>
+<script src="three.bundle.js"></script>
+<script src="utils.js"></script>
+<script src="sky.js"></script>
+<script src="road.js"></script>
+<script src="terrain.js"></script>
+<script src="nature.js"></script>
+<script src="car.js"></script>
+<script src="drive.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* style.css  —  Screen ka design. Theme: highway ka peela-safed milestone */
+:root { --y: #f0b41c; --w: #f1eee3; --k: #17150f; --sh: 0 10px 30px rgba(0,0,0,.35); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #14110c; color: var(--w); font: 600 16px/1.45 Overpass, "Segoe UI", Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; opacity: 0; transition: opacity .9s; }
+.ready #view { opacity: 1; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; }
+
+/* milestone */
+.stone { background: linear-gradient(var(--y) 0 36%, var(--w) 36%); color: var(--k); border-radius: 999px 999px 8px 8px; text-align: center; box-shadow: var(--sh), inset -5px -4px 0 rgba(0,0,0,.10); font-weight: 900; }
+.stone .num { line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* start screen */
+#start { position: fixed; inset: 0; z-index: 5; display: flex; align-items: flex-end; gap: clamp(18px, 3vw, 40px); padding: clamp(20px, 5vw, 64px); background: linear-gradient(transparent 30%, rgba(12,9,5,.78)); }
+.big { width: clamp(118px, 15vw, 190px); aspect-ratio: .68; flex: none; display: flex; flex-direction: column; align-items: center; }
+.big .cap { height: 36%; display: flex; align-items: flex-end; justify-content: center; padding: 0 14px 6px; font-size: clamp(15px, 1.7vw, 21px); line-height: 1.05; }
+.big .num { font-size: clamp(64px, 8vw, 108px); margin-top: 8%; } .big .unit { font-size: clamp(20px, 2.2vw, 28px); line-height: 1; }
+h1 { font-size: clamp(38px, 7vw, 92px); line-height: .95; font-weight: 900; letter-spacing: -.02em; }
+.side { max-width: 760px; text-shadow: 0 1px 14px rgba(0,0,0,.5); } .side > p { margin: 10px 0 18px; font-size: clamp(16px, 1.6vw, 20px); }
+.side .keys { font-size: 14px; margin: 18px 0 0; line-height: 1.8; } .keys b { background: rgba(0,0,0,.45); padding: 3px 7px; border-radius: 4px; white-space: nowrap; }
+.touch .keys { display: none; }
+#go, #bResume { background: var(--y); color: var(--k); font-weight: 900; font-size: 20px; padding: 15px 34px 12px; border-radius: 8px; box-shadow: var(--sh); } #go:hover, #bResume:hover { background: #ffc933; } #go:active, #bResume:active { transform: translateY(2px); }
+.track { width: min(340px, 60vw); height: 8px; border-radius: 4px; background: rgba(255,255,255,.22); overflow: hidden; margin-bottom: 8px; } .track i { display: block; width: 0; height: 100%; background: var(--y); transition: width .2s; }
+
+/* upar ke button */
+#top { position: fixed; z-index: 3; top: 12px; right: 12px; left: 12px; display: flex; justify-content: flex-end; gap: 6px; overflow-x: auto; scrollbar-width: none; opacity: 0; pointer-events: none; transition: opacity .4s; }
+#top button { flex: none; min-height: 46px; padding: 7px 13px 5px; text-align: left; border-radius: 7px; background: rgba(18,15,10,.56); line-height: 1.15; font-size: 14px; } #top button:hover { background: rgba(18,15,10,.8); } #top small { display: block; font-size: 12px; opacity: .72; }
+#top [aria-pressed=true] { background: var(--y); color: var(--k); }
+.touch #top { justify-content: flex-start; }
+
+#hud { position: fixed; z-index: 3; left: 22px; bottom: 22px; width: 104px; height: 142px; opacity: 0; transition: opacity .4s; pointer-events: none; }
+#hud .cap { height: 36%; padding-top: 24px; font-size: 15px; } #hud .num { font-size: 47px; margin-top: 11px; letter-spacing: -.03em; } #hud .unit { font-size: 15px; }
+#pedals { position: fixed; z-index: 3; inset: auto 0 0 0; padding: 18px; display: none; justify-content: space-between; align-items: flex-end; pointer-events: none; } #pedals div { display: flex; gap: 10px; align-items: flex-end; }
+#pedals button { pointer-events: auto; touch-action: none; width: 74px; height: 74px; border-radius: 16px; background: rgba(18,15,10,.5); border: 2px solid rgba(255,255,255,.28); font-size: 15px; } #pedals .gas { height: 104px; } #pedals .sm { width: 58px; height: 50px; font-size: 14px; } #pedals .on { background: var(--y); color: var(--k); } #pedals svg { width: 34px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.play #top { opacity: 1; pointer-events: auto; } .play #hud { opacity: 1; } .play.touch #pedals { display: flex; } .touch #hud { left: 12px; bottom: auto; top: 70px; transform: scale(.72); transform-origin: top left; }
+.bare #top, .bare #hud, .bare #pedals, .bare #toast { opacity: 0 !important; pointer-events: none !important; } .bare #pedals { visibility: hidden; }
+
+#toast { position: fixed; z-index: 4; left: 50%; bottom: 17%; transform: translate(-50%, 8px); background: rgba(18,15,10,.74); padding: 10px 18px 8px; border-radius: 7px; opacity: 0; transition: .25s; pointer-events: none; white-space: nowrap; } #toast.on { opacity: 1; transform: translate(-50%, 0); } .touch #toast { bottom: 34%; }
+#pause { position: fixed; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 20px; background: rgba(12,9,5,.62); } #pause h2 { font-size: clamp(28px, 5vw, 48px); font-weight: 900; text-align: center; }
+@media (max-width: 620px) { #start { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-bottom: 46px; } .big { width: 104px; } #pedals { padding: 12px; } #pedals button { width: 62px; height: 66px; } #pedals .gas { height: 92px; } #pedals .sm { width: 50px; } #pedals div { gap: 7px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
